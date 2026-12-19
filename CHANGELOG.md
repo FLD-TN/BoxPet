@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.5 (2026-12-19)
+
+- MythicLib không còn bắt buộc (chỉ còn depend ModelEngine). Thiếu MythicLib: pet không cộng chỉ số MMOItems, kỹ năng gây sát thương thường; console báo 1 dòng khi bật. Có MythicLib thì chạy như cũ.
+- Chỉ thay jar, không đổi config.
+
 ## 0.28.4 (2026-12-19)
 
 - Chạy được trên Paper 1.21.11 (và vẫn chạy 1.21.1): máu tối đa tra qua registry (`max_health` / `generic.max_health`) thay vì `Attribute.GENERIC_MAX_HEALTH` đã bị đổi tên từ 1.21.3.

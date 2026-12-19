@@ -1,6 +1,6 @@
 allprojects {
     group = "com.dex"
-    version = "0.28.4"
+    version = "0.28.5"
 }
 
 subprojects {

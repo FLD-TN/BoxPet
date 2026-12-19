@@ -119,7 +119,7 @@ public final class BoxPetPlugin extends JavaPlugin {
             return;
         }
         hooks();
-        stats = new StatService(getLogger());
+        stats = new StatService(getLogger(), getServer().getPluginManager().getPlugin("MythicLib") != null);
         chat = new ChatService(this);
         itemFactory = new ItemFactory(this);
         incubator = new IncubatorService(this);
