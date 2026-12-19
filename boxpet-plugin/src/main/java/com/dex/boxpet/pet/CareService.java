@@ -6,7 +6,6 @@ import com.dex.boxpet.data.PetData;
 import com.dex.boxpet.config.Settings;
 import com.dex.boxpet.text.Format;
 import java.time.LocalDate;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 
@@ -81,7 +80,7 @@ public final class CareService {
             plugin.chat().say(p, "hungry");
         }
         // owner low HP (spec 11.4)
-        AttributeInstance max = p.owner.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance max = Health.max(p.owner);
         if (max != null && !p.owner.isDead() && p.owner.getHealth() / max.getValue() * 100 < s().lowHpPercent
                 && now - p.lastLowHpChat > s().lowHpCooldownSeconds * 1000L) {
             p.lastLowHpChat = now;

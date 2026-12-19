@@ -20,7 +20,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
-import org.bukkit.attribute.Attribute;
+import com.dex.boxpet.pet.Health;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.LivingEntity;
@@ -185,7 +185,7 @@ public final class AbilityService {
         switch (a.type) {
             case HEAL -> {
                 if (p.cooldown > 0) return;
-                AttributeInstance max = o.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+                AttributeInstance max = Health.max(o);
                 if (max == null || o.isDead()) return;
                 double pct = o.getHealth() / max.getValue() * 100;
                 if (o.getHealth() >= max.getValue() || pct > a.healBelowPercent || !myTurn(p)) return;
@@ -199,7 +199,7 @@ public final class AbilityService {
                     for (int i = 1; i < a.healPulses; i++) {
                         later(() -> {
                             if (plugin.pets().active(p.ownerId) != p || !o.isOnline() || o.isDead()) return;
-                            AttributeInstance mx = o.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+                            AttributeInstance mx = Health.max(o);
                             if (mx == null) return;
                             o.setHealth(Math.min(mx.getValue(), o.getHealth() + step));
                             particle(o.getLocation().add(0, 1, 0), "HEART", 1, 0.3, 0);
@@ -1184,7 +1184,7 @@ public final class AbilityService {
             }
             if (now < p.shieldReadyAt) return;
             if (a.trigger.equals("low-hp")) {
-                AttributeInstance mx = p.owner.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+                AttributeInstance mx = Health.max(p.owner);
                 if (mx == null || healthAfter / mx.getValue() * 100 > a.buffBelowPercent) return;
             }
             if (!myTurn(p)) return;
@@ -1195,7 +1195,7 @@ public final class AbilityService {
         }
         if (a.type != Ability.Type.SHIELD) return;
         if (now < p.shieldReadyAt) return;
-        AttributeInstance max = p.owner.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance max = Health.max(p.owner);
         if (max == null || healthAfter <= 0 || healthAfter / max.getValue() * 100 > a.shieldBelowPercent) return;
         if (!myTurn(p)) return;
         used(p);

@@ -2,7 +2,7 @@ plugins {
     `java-library`
 }
 
-val paperApi = "io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT"
+val paperApi = "io.papermc.paper:paper-api:" + (findProperty("paperVersion") ?: "1.21.1") + "-R0.1-SNAPSHOT"
 
 dependencies {
     implementation(project(":boxpet-api"))
@@ -11,7 +11,12 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
         isTransitive = false
     }
-    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.12")
+    compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.12") {
+        // Paper ships Guava / Gson / fastutil; WorldGuard pins older ones that clash with paper-api 1.21.11
+        exclude(group = "com.google.guava")
+        exclude(group = "com.google.code.gson")
+        exclude(group = "it.unimi.dsi")
+    }
     // Provided by their plugins at runtime, never shaded
     compileOnly(files("../libs/ModelEngine-R4.1.1.jar"))
     compileOnly(files("../libs/MythicLib-1.7.jar"))

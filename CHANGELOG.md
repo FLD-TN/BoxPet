@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.4 (2026-12-19)
+
+- Chạy được trên Paper 1.21.11 (và vẫn chạy 1.21.1): máu tối đa tra qua registry (`max_health` / `generic.max_health`) thay vì `Attribute.GENERIC_MAX_HEALTH` đã bị đổi tên từ 1.21.3.
+- Build thử với API mới: `./gradlew build -PpaperVersion=1.21.11` (mặc định vẫn 1.21.1). Cùng một jar dùng cho cả hai bản server.
+- Chỉ thay jar, không đổi config.
+
 ## 0.10.1 (2026-11-06)
 
 - Giữ lại model vòng ấn Thiên Giới (Kỳ Lân Thiên Đường) và lông vũ Phượng Hoàng (Sư Điểu Phượng Hoàng).
